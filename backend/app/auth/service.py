@@ -4,7 +4,6 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from pydantic import ValidationError
 from jose import JWTError, jwt
-
 from database import get_db
 from app.users import repository as user_repository # Corrigido
 from security import verify_password, SECRET_KEY, ALGORITHM, TokenData

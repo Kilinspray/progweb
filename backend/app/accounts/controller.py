@@ -7,7 +7,7 @@ from database import get_db
 from . import service, model
 # Importa o 'get_current_user' para proteger as rotas
 from app.auth.service import get_current_user
-# CORREÇÃO: Importar o 'User' do SQLAlchemy e o 'UserPublic' do Pydantic
+# Importa o 'User' do SQLAlchemy e 'UserPublic' do Pydantic
 from app.users.model import User as SQLAlchemyUser, UserPublic
 
 # Este é o NOVO controller, agora protegido e usando SQLAlchemy
