@@ -1,0 +1,41 @@
+visão geral e Crua dos Modelos e Tabelas do BD
+
+Usuario(User)
+    id(Unico, Chave Primaria): int
+    nome: varchar(100)
+    email(Único): varchar(150), (Bloquear inputs que não sejam no formato de E-Mail)
+    senha_hash: varchar()
+    moeda(Ex.: BRL, USD, EUR, etc): varchar
+
+Conta
+    id(Chave Primaria)
+    id_usuario(ID do Usuario, Chave Estrangeira): int
+    nome: varchar(100)
+    tipo(Carteira, Banco, Cofre, etc): varchar(Enum(Carteira, Banco, Cofre, Investimento e Outros))
+    saldo_inicial: float
+    saldo_atual: float
+    limiete_credito(somente disponivel quando for do tipo Banco): float
+
+Categoria
+    id(Chave Primaria): int
+    usuario_id(ID do Usuario, Chave Estrangeira): int
+    nome: varchar(100)
+    tipo(para diferenciar entre categoria de gasto ou ganhos): varchar(Enum2(Despesa e Receita))
+
+Transação
+    id(Único, Chave Primaria): int
+    usuario_id(ID do Usuario, Chave Estrangeira): int
+    conta_id(ID do Usuario, Chave Estrangeira): int
+    descrição: varchar(500)
+    valor: float
+    tipo(Ganho ou Gasto): varchar(enum2(Despesa e Receita)<--Nota se os mesmos valores do Enum de Tipo)
+    data: Date
+    categoria_id(ID de Categoria, Chave Estrangeira): int
+
+Transferencia(Diferente de Transação este ocorre entre contas do Sistema)
+    id(Único, Chave Primaria): int
+    usuario_id(ID do Usuario, Chave Estrangeira): int
+    conta_origem_id(Por Padrão Assume o mesmo valor que usuario_id): int
+    conta_destino_id: int
+    valor: float
+    data: Date
